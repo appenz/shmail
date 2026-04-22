@@ -1,18 +1,30 @@
 [project]
-name = "shtest"
+name = "shmail"
 version = "0.1.0"
-description = "Add your description here"
+description = "Read-only Python library and CLI for the Superhuman local mail database"
 readme = "README.md"
+license = "Apache-2.0"
 authors = [
     { name = "Guido Appenzeller", email = "guido@appenzeller.net" }
 ]
 requires-python = ">=3.13"
-dependencies = [
-    "click>=8.3.1",
+keywords = ["superhuman", "email", "sqlite", "electron", "macos"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: Apache Software License",
+    "Topic :: Communications :: Email",
 ]
+dependencies = []
 
 [project.scripts]
-shtest = "pyshlib.cli:main"
+shmail = "cli:main"
+
+[project.urls]
+Homepage = "https://github.com/appenz/shmail"
+Repository = "https://github.com/appenz/shmail"
+Issues = "https://github.com/appenz/shmail/issues"
 
 [dependency-groups]
 dev = [
@@ -21,11 +33,12 @@ dev = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.11.7,<0.12.0"]
+requires = ["uv_build>=0.8.8,<0.9.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "pyshlib"
+module-name = "shmail"
+module-root = ""
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
